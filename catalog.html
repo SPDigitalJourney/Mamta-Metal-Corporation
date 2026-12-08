@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="Browse and download the Mamta Metal Corporation product catalogue PDFs.">
+  <title>Product Catalogue | Mamta Metal Corporation</title>
+  <style>
+    :root{font-family:Arial,Helvetica,sans-serif;color:#172033;background:#f4f6fa;font-synthesis:none;text-rendering:optimizeLegibility}
+    *{box-sizing:border-box}body{margin:0}a{color:inherit}.page{max-width:1440px;margin:auto;padding:32px 22px}
+    .heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px}.heading h1{font-size:clamp(1.8rem,4vw,3rem);margin:0 0 6px}.heading p{margin:0;color:#64748b}
+    .layout{display:grid;grid-template-columns:230px minmax(0,1fr);background:#fff;border:1px solid #dfe4ec;box-shadow:0 12px 36px #17203312;min-height:75vh}
+    .parts{background:#111827;padding:14px}.parts h2{color:#fff;font-size:1rem;margin:6px 10px 12px}.part{display:block;width:100%;text-align:left;padding:13px 12px;border:0;border-bottom:1px solid #293449;background:transparent;color:#dbe4f2;font:inherit;font-weight:700;cursor:pointer}
+    .part:hover,.part:focus-visible{background:#263449;outline:2px solid #93c5fd;outline-offset:-2px}.part[aria-current="true"]{background:#f97316;color:white}
+    .viewer{min-width:0}.toolbar{min-height:66px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:1px solid #e5e7eb;background:#f8fafc}.toolbar strong{font-size:1rem}.actions{display:flex;gap:10px;align-items:center}.actions a{display:inline-block;text-decoration:none;background:#1d4ed8;color:#fff;padding:10px 14px;border-radius:4px;font-weight:700;font-size:.9rem}.actions a.secondary{background:#e8eefb;color:#1d4ed8}
+    .note{padding:9px 16px;color:#64748b;font-size:.9rem;background:#fff}.frame-wrap{position:relative;background:#e5e7eb;min-height:70vh}.frame-wrap iframe{display:block;width:100%;height:75vh;min-height:600px;border:0;background:white}.loading{position:absolute;inset:0 auto auto 0;background:#fff;padding:12px 16px;color:#475569;font-size:.9rem;pointer-events:none}
+    @media(max-width:760px){.page{padding:22px 12px}.layout{grid-template-columns:1fr}.parts{display:flex;overflow-x:auto;gap:8px;padding:10px}.parts h2{display:none}.part{width:auto;min-width:max-content;border:1px solid #293449;border-radius:4px}.toolbar{align-items:flex-start;flex-direction:column}.frame-wrap iframe{height:68vh;min-height:480px}.heading{display:block}.heading p{margin-top:8px}}
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="heading">
+      <div><h1>Browse our catalogue</h1><p>Choose a catalogue part to view it. Only the selected PDF is loaded.</p></div>
+    </header>
+    <section class="layout" aria-label="Catalogue viewer">
+      <nav class="parts" aria-label="Catalogue PDF parts">
+        <h2>Catalogue parts</h2>
+        <button class="part" type="button" data-file="1-20.pdf" aria-current="true">Pages 1–20</button>
+        <button class="part" type="button" data-file="20to40.pdf">Pages 20–40</button>
+        <button class="part" type="button" data-file="40to60.pdf">Pages 40–60</button>
+        <button class="part" type="button" data-file="60to70.pdf">Pages 60–70</button>
+        <button class="part" type="button" data-file="70to75.pdf">Pages 70–75</button>
+        <button class="part" type="button" data-file="75to78.pdf">Pages 75–78</button>
+        <button class="part" type="button" data-file="78to82.pdf">Pages 78–82</button>
+      </nav>
+      <div class="viewer">
+        <div class="toolbar"><strong id="partTitle">Catalogue — Pages 1–20</strong><div class="actions"><a id="openPdf" class="secondary" href="1-20.pdf" target="_blank" rel="noopener">Open PDF</a><a id="downloadPdf" href="1-20.pdf" download>Download PDF</a></div></div>
+        <div class="note">Use the PDF viewer’s controls to scroll, zoom, or search within this part.</div>
+        <div class="frame-wrap"><span class="loading" id="loading" role="status">Loading PDF…</span><iframe id="pdfViewer" title="Mamta Metal Corporation catalogue PDF" src="1-20.pdf" loading="lazy"></iframe></div>
+      </div>
+    </section>
+  </main>
+  <script>
+    const buttons = [...document.querySelectorAll('.part')];
+    const viewer = document.getElementById('pdfViewer');
+    const loading = document.getElementById('loading');
+    function selectPart(button) {
+      const file = button.dataset.file;
+      buttons.forEach(item => item.removeAttribute('aria-current'));
+      button.setAttribute('aria-current', 'true');
+      document.getElementById('partTitle').textContent = `Catalogue — ${button.textContent}`;
+      document.getElementById('openPdf').href = file;
+      document.getElementById('downloadPdf').href = file;
+      loading.hidden = false;
+      viewer.src = file;
+    }
+    buttons.forEach(button => button.addEventListener('click', () => selectPart(button)));
+    viewer.addEventListener('load', () => { loading.hidden = true; });
+  </script>
+</body>
+</html>
